@@ -23,7 +23,6 @@ function paymentType(type: PaymentType): string {
 
 export function ModalOrder({ isOpen, orderId }: ModalOrderProps) {
     const order = useOrder(orderId);
-    console.log(order);
 
     if (!order) {
         return <div>Carregando pedido...</div>;
@@ -36,7 +35,7 @@ export function ModalOrder({ isOpen, orderId }: ModalOrderProps) {
                 <div className="order-items">
                     {order.orderItems.map(item => {
                         return (
-                            <ProductOrder item={item} />
+                            <ProductOrder item={item} key={item.id} />
                         );
                     })}
                 </div>
@@ -56,13 +55,13 @@ export function ModalOrder({ isOpen, orderId }: ModalOrderProps) {
                             {order.discount != 0 && (
                                 <span>
                                     <span className="order-title">Desconto: </span>
-                                    <span className="order-text">R$ {order.discount}</span>
+                                    <span className="order-text">R$ {order.discount?.toFixed(2)}</span>
                                 </span>
 
                             )}
                             <span>
                                 <span className="order-title">Frete: </span>
-                                <span className="order-text">{order.shipping > 0 ? `R$ ${order.shipping}` : "Grátis"}</span>
+                                <span className="order-text">{order.shipping > 0 ? `R$ ${order.shipping?.toFixed(2)}` : "Grátis"}</span>
                             </span>
                         </div>
                     </div>
