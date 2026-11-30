@@ -9,8 +9,8 @@ export function useProduct() {
     const [product, setProduct] = useState<ProductDetailResponse>();
     const [selectedImage, setSelectedImage] = useState<ImageResponse>();
     const { id } = useParams();
-    const idNumber:number =  Number(id);
-    
+    const idNumber: number = Number(id);
+
     useEffect(() => {
         async function loadProduct() {
             const response = await ProductService.getProductById(idNumber);

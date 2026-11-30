@@ -1,9 +1,9 @@
 import type { Address } from "@/commons/address";
 import type { ProductQuantity, SimpleProductResponse } from "./product";
 
-export type OrderStatus = 'PENDING' | 'PAID' | 'SHIPPED' | 'DELIVERED' | 'CANCELED';
+export type OrderStatus = "PENDING" | "PAID" | "SHIPPED" | "DELIVERED" | "CANCELED";
 
-export type PaymentType = 'PIX' | 'CARTAOCREDITO' | 'CARTAODEBITO';
+export type PaymentType = "PIX" | "CARTAOCREDITO" | "CARTAODEBITO";
 
 export interface OrderResponse {
     id: number;

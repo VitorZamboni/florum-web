@@ -16,7 +16,7 @@ export function useCategory() {
             }
         }
         loadCategories();
-    }, [])
+    }, []);
 
     return categories;
-}   
+}

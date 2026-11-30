@@ -19,7 +19,7 @@ export interface Address {
     complement?: string;
 }
 
-export type CreateAddressRequest = Omit<Address, 'id'>;
+export type CreateAddressRequest = Omit<Address, "id">;
 
 export interface ShippingResponse {
     shipping: number;

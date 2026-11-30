@@ -9,11 +9,11 @@ export function useProducts() {
     const [loading, setLoading] = useState(true);
     const [searchParams] = useSearchParams();
 
-    const page = Number(searchParams.get('page') ?? 0);
-    const sort = (searchParams.get('sort') ?? 'RECENTS') as ProductFilter['sort'];
-    const text = searchParams.get('text') ?? '';
-    const promotion = searchParams.get('promotion') === "true";
-    const categoryId = searchParams.get('categoryId');
+    const page = Number(searchParams.get("page") ?? 0);
+    const sort = (searchParams.get("sort") ?? "RECENTS") as ProductFilter["sort"];
+    const text = searchParams.get("text") ?? "";
+    const promotion = searchParams.get("promotion") === "true";
+    const categoryId = searchParams.get("categoryId");
 
     useEffect(() => {
         async function loadProducts() {
@@ -21,7 +21,7 @@ export function useProducts() {
                 text: text,
                 promotion: promotion,
                 categoryIds: categoryId ? [Number(categoryId)] : [],
-                sort: sort
+                sort: sort,
             };
 
             setLoading(true);
@@ -33,7 +33,7 @@ export function useProducts() {
             setLoading(false);
         }
         loadProducts();
-    }, [page, sort, text, promotion, categoryId])
+    }, [page, sort, text, promotion, categoryId]);
 
     return { products, totalPages, loading, page };
 }

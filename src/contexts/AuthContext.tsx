@@ -7,73 +7,65 @@ import { createContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 interface AuthContextType {
-  authenticated: boolean;
-  user?: UserResponse;
-  handleLogin: (authenticationResponse: LoginResponse) => Promise<any>;
-  handleLogout: () => void;
-  loading: boolean;
+    authenticated: boolean;
+    user?: UserResponse;
+    handleLogin: (authenticationResponse: LoginResponse) => Promise<any>;
+    handleLogout: () => void;
+    loading: boolean;
 }
 
 interface AuthProviderProps {
-  children: ReactNode;
+    children: ReactNode;
 }
 
 const AuthContext = createContext({} as AuthContextType);
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [authenticated, setAuthenticated] = useState(false);
-  const [authenticatedUser, setAuthenticatedUser] =
-    useState<UserResponse>();
-  const [loading, setLoading] = useState(true);
+    const [authenticated, setAuthenticated] = useState(false);
+    const [authenticatedUser, setAuthenticatedUser] = useState<UserResponse>();
+    const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    const storedToken = localStorage.getItem("token");
+    useEffect(() => {
+        const storedUser = localStorage.getItem("user");
+        const storedToken = localStorage.getItem("token");
 
-    if (storedUser && storedToken) {
-      setAuthenticatedUser(JSON.parse(storedUser));
-      setAuthenticated(true);
-      api.setToken(storedToken);
-    }
+        if (storedUser && storedToken) {
+            setAuthenticatedUser(JSON.parse(storedUser));
+            setAuthenticated(true);
+            api.setToken(storedToken);
+        }
 
-    setLoading(false);
-  }, []);
+        setLoading(false);
+    }, []);
 
-  const handleLogin = async (
-    authenticationResponse: LoginResponse
-  ) => {
-    try {
-      localStorage.setItem(
-        "token",
-        authenticationResponse.token
-      );
-      localStorage.setItem("user", JSON.stringify(authenticationResponse.user));
-      api.setToken(authenticationResponse.token);
+    const handleLogin = async (authenticationResponse: LoginResponse) => {
+        try {
+            localStorage.setItem("token", authenticationResponse.token);
+            localStorage.setItem("user", JSON.stringify(authenticationResponse.user));
+            api.setToken(authenticationResponse.token);
 
-      setAuthenticatedUser(authenticationResponse.user);
-      setAuthenticated(true);
-    } catch {
-      setAuthenticatedUser(undefined);
-      setAuthenticated(false);
-    }
-  };
+            setAuthenticatedUser(authenticationResponse.user);
+            setAuthenticated(true);
+        } catch {
+            setAuthenticatedUser(undefined);
+            setAuthenticated(false);
+        }
+    };
 
-  const handleLogout = async () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    api.setToken("");
+    const handleLogout = async () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        api.setToken("");
 
-    setAuthenticated(false);
-    setAuthenticatedUser(undefined);
-  };
+        setAuthenticated(false);
+        setAuthenticatedUser(undefined);
+    };
 
-  return (
-    <AuthContext.Provider
-      value={{ loading, authenticated, user: authenticatedUser, handleLogin, handleLogout }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
+    return (
+        <AuthContext.Provider value={{ loading, authenticated, user: authenticatedUser, handleLogin, handleLogout }}>
+            {children}
+        </AuthContext.Provider>
+    );
 };
 
 export { AuthContext };

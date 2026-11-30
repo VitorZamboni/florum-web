@@ -21,12 +21,16 @@ interface AppliedCoupon {
 
 const getOrderErrorMessage = (status?: number) => {
     switch (status) {
-        case 422: return "Algum produto não tem estoque suficiente para a quantidade escolhida";
-        case 404: return "Endereço de entrega não encontrado";
-        case 400: return "Não foi possível validar o pedido. Confira o cupom e os itens";
-        default: return "Não foi possível finalizar o pedido";
+        case 422:
+            return "Algum produto não tem estoque suficiente para a quantidade escolhida";
+        case 404:
+            return "Endereço de entrega não encontrado";
+        case 400:
+            return "Não foi possível validar o pedido. Confira o cupom e os itens";
+        default:
+            return "Não foi possível finalizar o pedido";
     }
-}
+};
 
 export function useCheckout() {
     const { cart, total: subtotal, reloadCart } = useContext(CartContext);
@@ -51,21 +55,21 @@ export function useCheckout() {
         const list = response.success && response.data ? response.data : [];
         setAddresses(list);
         setShowAddressForm(list.length === 0);
-        setSelectedAddressId(current => list.some(a => a.id === current) ? current : list[0]?.id);
-    }
+        setSelectedAddressId((current) => (list.some((a) => a.id === current) ? current : list[0]?.id));
+    };
 
     useEffect(() => {
         const init = async () => {
             await loadAddresses();
         };
         init();
-    }, []); 
+    }, []);
 
     useEffect(() => {
         if (!selectedAddressId || subtotal <= 0) return;
 
         let ignore = false;
-        AddressService.getShipping(selectedAddressId, subtotal).then(response => {
+        AddressService.getShipping(selectedAddressId, subtotal).then((response) => {
             if (ignore) return; // resposta de uma seleção antiga: descarta
             if (response.success && response.data) {
                 setShipping(response.data.shipping);
@@ -73,21 +77,23 @@ export function useCheckout() {
                 showToast("Não foi possível calcular o frete", "error");
             }
         });
-        return () => { ignore = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+        return () => {
+            ignore = true;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedAddressId, subtotal]);
 
     const handleSelectAddress = (id: number) => {
         if (id === selectedAddressId) return;
         setShipping(undefined);
         setSelectedAddressId(id);
-    }
+    };
 
     const handleAddressSaved = (address: Address) => {
-        setAddresses(prev => [...prev, address]);
+        setAddresses((prev) => [...prev, address]);
         setShowAddressForm(false);
         handleSelectAddress(address.id);
-    }
+    };
 
     const handleDeleteAddress = async (id: number) => {
         const response = await AddressService.deleteAddress(id);
@@ -97,7 +103,7 @@ export function useCheckout() {
         }
         if (id === selectedAddressId) setShipping(undefined);
         await loadAddresses();
-    }
+    };
 
     const handleApplyCoupon = async () => {
         const code = couponInput.trim();
@@ -114,12 +120,12 @@ export function useCheckout() {
         }
         setCoupon({ code, discountAmount: response.data.discountAmount });
         showToast("Cupom aplicado!", "success");
-    }
+    };
 
     const handleRemoveCoupon = () => {
         setCoupon(undefined);
         setCouponInput("");
-    }
+    };
 
     const handleConfirmOrder = async () => {
         if (!selectedAddressId) {
@@ -132,7 +138,7 @@ export function useCheckout() {
             addressId: selectedAddressId,
             paymentType,
             couponCode: coupon?.code,
-            items: cart.cartItems.map(item => ({ productId: item.product.id, quantity: item.quantity })),
+            items: cart.cartItems.map((item) => ({ productId: item.product.id, quantity: item.quantity })),
         });
         setSubmitting(false);
 
@@ -143,8 +149,8 @@ export function useCheckout() {
 
         showToast("Pedido realizado com sucesso!", "success");
         navigate("/orders");
-        reloadCart(); 
-    }
+        reloadCart();
+    };
 
     return {
         cart,

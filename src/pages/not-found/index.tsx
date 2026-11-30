@@ -6,7 +6,9 @@ export function NotFoundPage() {
         <div className="container not-found">
             <h2 className="title">Página não encontrada</h2>
             <p>O endereço que você acessou não existe ou foi removido.</p>
-            <Link to="/" className="button not-found-button">Voltar para o início</Link>
+            <Link to="/" className="button not-found-button">
+                Voltar para o início
+            </Link>
         </div>
     );
 }

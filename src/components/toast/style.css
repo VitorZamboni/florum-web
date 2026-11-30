@@ -31,7 +31,7 @@
     }
 }
 
-@media only screen and (max-width: 700px) {    
+@media only screen and (max-width: 700px) {
     .toast {
         bottom: 140px;
         right: 24px;

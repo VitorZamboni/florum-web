@@ -3,7 +3,7 @@ import { ProductService } from "@/services/product-service";
 import { useEffect, useState } from "react";
 
 interface CarouselProps {
-    promotion: ProductFilter['promotion'],
+    promotion: ProductFilter["promotion"];
 }
 
 export function useCarousel({ promotion }: CarouselProps) {
@@ -11,7 +11,12 @@ export function useCarousel({ promotion }: CarouselProps) {
 
     useEffect(() => {
         async function loadProductsCarousel() {
-            const response = await ProductService.getProductsPage(0, 9, { sort: 'RECENTS', text: '', promotion: promotion, categoryIds: [] });
+            const response = await ProductService.getProductsPage(0, 9, {
+                sort: "RECENTS",
+                text: "",
+                promotion: promotion,
+                categoryIds: [],
+            });
 
             if (response.success && response.data) {
                 setProducts(response.data.content);
@@ -20,7 +25,7 @@ export function useCarousel({ promotion }: CarouselProps) {
             }
         }
         loadProductsCarousel();
-    }, [promotion])
+    }, [promotion]);
 
     return products;
 }

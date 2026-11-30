@@ -1,15 +1,18 @@
 import { Link } from "react-router-dom";
-import "./style.css"
-import '@/components/layout/style.css'
+import "./style.css";
+import "@/components/layout/style.css";
 
 export function Highlight() {
     return (
         <div>
-            <h2 className='title'>Destaques</h2>
+            <h2 className="title">Destaques</h2>
             <div className="highlight">
                 <div className="card">
                     <Link to="/products?categoryId=3" className="link">
-                        <img src="https://images.pexels.com/photos/34808311/pexels-photo-34808311.jpeg" alt="Arranjos" />
+                        <img
+                            src="https://images.pexels.com/photos/34808311/pexels-photo-34808311.jpeg"
+                            alt="Arranjos"
+                        />
                         <h3>Arranjos</h3>
                     </Link>
                 </div>
@@ -27,5 +30,5 @@ export function Highlight() {
                 </div>
             </div>
         </div>
-    )
+    );
 }

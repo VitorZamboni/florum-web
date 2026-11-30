@@ -2,7 +2,7 @@ export interface IResponse<T> {
     status?: number;
     success?: boolean;
     message?: string;
-    data?: T
+    data?: T;
 }
 
 export interface Validator {

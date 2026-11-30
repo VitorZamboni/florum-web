@@ -1,5 +1,5 @@
 import { useOrder } from "./use-order";
-import "./style.css"
+import "./style.css";
 import { ProductOrder } from "@/components/product-order";
 import type { PaymentType } from "@/commons/order";
 
@@ -10,16 +10,16 @@ export interface ModalOrderProps {
 
 function paymentType(type: PaymentType): string {
     switch (type) {
-        case 'PIX':
+        case "PIX":
             return "PIX";
-        case 'CARTAOCREDITO':
+        case "CARTAOCREDITO":
             return "Cartão de crédito";
-        case 'CARTAODEBITO':
+        case "CARTAODEBITO":
             return "Cartão de débito";
         default:
             return "Tipo de pagamento não identificado";
     }
-};
+}
 
 export function ModalOrder({ isOpen, orderId }: ModalOrderProps) {
     const order = useOrder(orderId);
@@ -28,15 +28,12 @@ export function ModalOrder({ isOpen, orderId }: ModalOrderProps) {
         return <div>Carregando pedido...</div>;
     }
 
-
     if (isOpen) {
         return (
             <div className="order-modal">
                 <div className="order-items">
-                    {order.orderItems.map(item => {
-                        return (
-                            <ProductOrder item={item} key={item.id} />
-                        );
+                    {order.orderItems.map((item) => {
+                        return <ProductOrder item={item} key={item.id} />;
                     })}
                 </div>
                 <div className="order-infos">
@@ -57,11 +54,12 @@ export function ModalOrder({ isOpen, orderId }: ModalOrderProps) {
                                     <span className="order-title">Desconto: </span>
                                     <span className="order-text">R$ {order.discount?.toFixed(2)}</span>
                                 </span>
-
                             )}
                             <span>
                                 <span className="order-title">Frete: </span>
-                                <span className="order-text">{order.shipping > 0 ? `R$ ${order.shipping?.toFixed(2)}` : "Grátis"}</span>
+                                <span className="order-text">
+                                    {order.shipping > 0 ? `R$ ${order.shipping?.toFixed(2)}` : "Grátis"}
+                                </span>
                             </span>
                         </div>
                     </div>
@@ -106,6 +104,6 @@ export function ModalOrder({ isOpen, orderId }: ModalOrderProps) {
                     </div>
                 </div>
             </div>
-        )
+        );
     }
 }

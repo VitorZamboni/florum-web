@@ -1,12 +1,12 @@
-import { useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { FiUser, FiLogOut, FiLogIn, FiUserPlus } from 'react-icons/fi';
-import { BsBoxSeam, BsGrid, BsTag, BsStar } from 'react-icons/bs';
-import { FaPix } from 'react-icons/fa6';
-import { RiVisaFill, RiMastercardLine } from 'react-icons/ri';
-import { AuthContext } from '@/contexts/AuthContext';
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { FiUser, FiLogOut, FiLogIn, FiUserPlus } from "react-icons/fi";
+import { BsBoxSeam, BsGrid, BsTag, BsStar } from "react-icons/bs";
+import { FaPix } from "react-icons/fa6";
+import { RiVisaFill, RiMastercardLine } from "react-icons/ri";
+import { AuthContext } from "@/contexts/AuthContext";
 
-import './style.css';
+import "./style.css";
 
 export function BurgerMenu({ onClose }: { onClose: () => void }) {
     const { user, handleLogout: handleLogoutContext } = useContext(AuthContext);
@@ -15,13 +15,13 @@ export function BurgerMenu({ onClose }: { onClose: () => void }) {
     const handleNav = (path: string) => {
         navigate(path);
         onClose();
-    }
+    };
 
     const handleLogout = () => {
         handleLogoutContext();
         onClose();
-        navigate('/');
-    }
+        navigate("/");
+    };
 
     return (
         <>
@@ -33,9 +33,18 @@ export function BurgerMenu({ onClose }: { onClose: () => void }) {
 
                 <section className="burger-section">
                     <span className="burger-section-title">Navegação</span>
-                    <button className="burger-item" onClick={() => handleNav('/products')}><BsGrid /> Todos os Produtos</button>
-                    <button className="burger-item" onClick={() => handleNav('/products?promotion=true')}><BsTag /> Promoções</button>
-                    <button className="burger-item" onClick={() => handleNav(`/products?categoryId=${Math.floor(Math.random() * 3) + 1}`)}><BsStar /> Destaques</button>
+                    <button className="burger-item" onClick={() => handleNav("/products")}>
+                        <BsGrid /> Todos os Produtos
+                    </button>
+                    <button className="burger-item" onClick={() => handleNav("/products?promotion=true")}>
+                        <BsTag /> Promoções
+                    </button>
+                    <button
+                        className="burger-item"
+                        onClick={() => handleNav(`/products?categoryId=${Math.floor(Math.random() * 3) + 1}`)}
+                    >
+                        <BsStar /> Destaques
+                    </button>
                 </section>
 
                 <hr className="burger-divider" />
@@ -51,7 +60,7 @@ export function BurgerMenu({ onClose }: { onClose: () => void }) {
                                     <span className="burger-user-email">{user.email}</span>
                                 </div>
                             </div>
-                            <button className="burger-item" onClick={() => handleNav('/orders')}>
+                            <button className="burger-item" onClick={() => handleNav("/orders")}>
                                 <BsBoxSeam /> Meus Pedidos
                             </button>
                             <button className="burger-item" onClick={handleLogout}>
@@ -60,8 +69,12 @@ export function BurgerMenu({ onClose }: { onClose: () => void }) {
                         </>
                     ) : (
                         <>
-                            <button className="burger-item" onClick={() => handleNav('/login')}><FiLogIn /> Entrar</button>
-                            <button className="burger-item" onClick={() => handleNav('/signup')}><FiUserPlus /> Cadastrar</button>
+                            <button className="burger-item" onClick={() => handleNav("/login")}>
+                                <FiLogIn /> Entrar
+                            </button>
+                            <button className="burger-item" onClick={() => handleNav("/signup")}>
+                                <FiUserPlus /> Cadastrar
+                            </button>
                         </>
                     )}
                 </section>
@@ -91,16 +104,26 @@ export function BurgerMenu({ onClose }: { onClose: () => void }) {
 
                     <section className="burger-section">
                         <span className="burger-section-title">Formas de Pagamento</span>
-                        <span className="burger-contact-item"><FaPix /> Pix</span>
-                        <span className="burger-contact-item"><RiVisaFill /> <RiMastercardLine /> Cartão de Crédito</span>
-                        <span className="burger-contact-item"><RiVisaFill /> <RiMastercardLine /> Cartão de Débito</span>
+                        <span className="burger-contact-item">
+                            <FaPix /> Pix
+                        </span>
+                        <span className="burger-contact-item">
+                            <RiVisaFill /> <RiMastercardLine /> Cartão de Crédito
+                        </span>
+                        <span className="burger-contact-item">
+                            <RiVisaFill /> <RiMastercardLine /> Cartão de Débito
+                        </span>
                     </section>
 
                     <hr className="burger-divider" />
 
                     <section className="burger-section">
                         <span className="burger-section-title">Endereço</span>
-                        <span className="burger-contact-item">Avenida Tupi, 110 - Pinheirinho<br />Pato Branco - PR</span>
+                        <span className="burger-contact-item">
+                            Avenida Tupi, 110 - Pinheirinho
+                            <br />
+                            Pato Branco - PR
+                        </span>
                     </section>
 
                     <hr className="burger-divider" />

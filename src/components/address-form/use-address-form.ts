@@ -22,12 +22,12 @@ export function useAddressForm(onSaved: (address: Address) => void) {
     const { showToast } = useContext(ToastContext);
 
     const changeField = (field: keyof CreateAddressRequest) => (value: string) => {
-        setForm(prev => ({ ...prev, [field]: value }));
-    }
+        setForm((prev) => ({ ...prev, [field]: value }));
+    };
 
     const changeCep = async (value: string) => {
         const cep = value.replace(/\D/g, "").slice(0, 8);
-        setForm(prev => ({ ...prev, cep }));
+        setForm((prev) => ({ ...prev, cep }));
         if (cep.length !== 8) return;
 
         const response = await AddressService.getAddressByCep(cep);
@@ -37,7 +37,7 @@ export function useAddressForm(onSaved: (address: Address) => void) {
         }
 
         const found = response.data;
-        setForm(prev => ({
+        setForm((prev) => ({
             ...prev,
             street: found.street || prev.street,
             district: found.district || prev.district,
@@ -45,10 +45,9 @@ export function useAddressForm(onSaved: (address: Address) => void) {
             state: found.state || prev.state,
             country: found.country || prev.country,
         }));
-    }
+    };
 
-    const isValid = () =>
-        form.cep.length === 8 && requiredFields.every(field => form[field]?.trim());
+    const isValid = () => form.cep.length === 8 && requiredFields.every((field) => form[field]?.trim());
 
     const handleSubmit = async (e: { preventDefault: () => void }) => {
         e.preventDefault();
@@ -69,7 +68,7 @@ export function useAddressForm(onSaved: (address: Address) => void) {
         setForm(emptyForm());
         showToast("Endereço cadastrado!", "success");
         onSaved(response.data);
-    }
+    };
 
     return { form, saving, changeField, changeCep, handleSubmit };
 }

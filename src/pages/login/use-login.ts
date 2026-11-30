@@ -6,19 +6,18 @@ import { UserService } from "@/services/user-service";
 import { useAuth } from "@/contexts/hooks/use-auth";
 
 export function useLogin() {
-    const { handleLogin } =  useAuth();
+    const { handleLogin } = useAuth();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const { showToast } = useContext(ToastContext);
     const navigate = useNavigate();
     const location = useLocation();
 
-    const onSubmit = async (e: { preventDefault: () => void; }) => {
+    const onSubmit = async (e: { preventDefault: () => void }) => {
         e.preventDefault();
 
-        const isValid = requiredValidator.validate(email)
-            && emailValidator.validate(email)
-            && requiredValidator.validate(password);
+        const isValid =
+            requiredValidator.validate(email) && emailValidator.validate(email) && requiredValidator.validate(password);
 
         if (!isValid) {
             showToast("Preencha o formulário corretamente", "error");

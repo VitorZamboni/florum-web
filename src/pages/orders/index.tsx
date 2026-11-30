@@ -1,9 +1,9 @@
-import type { OrderStatus } from '@/commons/order';
-import './style.css';
-import '@/components/layout/style.css';
+import type { OrderStatus } from "@/commons/order";
+import "./style.css";
+import "@/components/layout/style.css";
 import { useOrders } from "./use-orders";
-import { useState } from 'react';
-import { ModalOrder } from '@/components/modal-order';
+import { useState } from "react";
+import { ModalOrder } from "@/components/modal-order";
 
 interface StatusPt {
     class: string;
@@ -12,20 +12,20 @@ interface StatusPt {
 
 function statusSpecs(pedidoStatus: OrderStatus): StatusPt {
     switch (pedidoStatus) {
-        case 'PENDING':
+        case "PENDING":
             return { class: "blue", name: "Pendente" };
-        case 'PAID':
+        case "PAID":
             return { class: "blue", name: "Pago" };
-        case 'SHIPPED':
+        case "SHIPPED":
             return { class: "yellow", name: "Enviado" };
-        case 'DELIVERED':
+        case "DELIVERED":
             return { class: "green", name: "Entregue" };
-        case 'CANCELED':
+        case "CANCELED":
             return { class: "red", name: "Cancelado" };
         default:
             return { class: "red", name: "Erro ao processar o status do pedido" };
     }
-};
+}
 
 export function OrdersPage() {
     const orders = useOrders();
@@ -38,17 +38,14 @@ export function OrdersPage() {
     return (
         <div className="container">
             <h2 className="title">Meus Pedidos</h2>
-            {
-                (orders.length <= 0) &&
-                (
-                    <div>
-                        <p>Você ainda não fez nenhum pedido.</p>
-                    </div>
-                )
-            }
+            {orders.length <= 0 && (
+                <div>
+                    <p>Você ainda não fez nenhum pedido.</p>
+                </div>
+            )}
 
             <div className="orders-list">
-                {orders.map(order => {
+                {orders.map((order) => {
                     const status = statusSpecs(order.status);
                     const isOpen = order.id === open;
 
@@ -60,24 +57,26 @@ export function OrdersPage() {
                                     <span className={`order-status ${status.class}`}>{status.name}</span>
                                 </div>
                                 <div className="infos">
-                                    <div className='div-id'>
+                                    <div className="div-id">
                                         <span className="order-id"> Código do pedido: #{order.id}</span>
                                     </div>
-                                    <div className='div-purchased'>
-                                        <span className="order-purchased">Pedido realizado em: {new Date(order.purchasedOn).toLocaleDateString()}</span>
-
+                                    <div className="div-purchased">
+                                        <span className="order-purchased">
+                                            Pedido realizado em: {new Date(order.purchasedOn).toLocaleDateString()}
+                                        </span>
                                     </div>
-                                    <div className='div-total'>
+                                    <div className="div-total">
                                         <span className="order-total">Total: R$ {Number(order.total).toFixed(2)}</span>
                                     </div>
-                                    <button className="order-see-more" onClick={() => handleButtonClick(order.id)}>{isOpen ? "Ver menos" : "Ver mais"}</button>
+                                    <button className="order-see-more" onClick={() => handleButtonClick(order.id)}>
+                                        {isOpen ? "Ver menos" : "Ver mais"}
+                                    </button>
                                 </div>
                             </div>
-                            {isOpen && (<ModalOrder isOpen={isOpen} orderId={open} />)}
+                            {isOpen && <ModalOrder isOpen={isOpen} orderId={open} />}
                         </div>
-                    )
-                })
-                }
+                    );
+                })}
             </div>
         </div>
     );

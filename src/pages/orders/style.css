@@ -60,11 +60,11 @@
 }
 
 .red {
-    color: #C04657;
+    color: #c04657;
 }
 
 .yellow {
-    color: #CFA730;
+    color: #cfa730;
 }
 
 .green {
@@ -72,7 +72,7 @@
 }
 
 .blue {
-    color: #325FA9;
+    color: #325fa9;
 }
 
 .order-see-more {
@@ -84,7 +84,6 @@
 .order-see-more:hover {
     text-decoration: underline;
 }
-
 
 @media only screen and (max-width: 1300px) {
     .order-header {

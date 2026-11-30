@@ -13,48 +13,49 @@ export function useSignup() {
     const { showToast } = useContext(ToastContext);
     const navigate = useNavigate();
     const location = useLocation();
-    const { handleLogin } =  useAuth();
+    const { handleLogin } = useAuth();
 
     const nameValidator = {
         message: "deve ter entre 4 e 50 caracteres",
         uid: "nameSize",
-        validate: (value: string) => value.length >= 4 && value.length <= 50
-    }
+        validate: (value: string) => value.length >= 4 && value.length <= 50,
+    };
 
     const emailSizeValidator = {
         message: "deve ter no máximo 50 caracteres",
         uid: "emailSize",
-        validate: (value: string) => value.length <= 50
-    }
+        validate: (value: string) => value.length <= 50,
+    };
 
     const passwordValidator = {
         message: "deve ter pelo menos 6 caracteres, com uma letra maiúscula, uma minúscula e um número",
         uid: "password",
-        validate: (value: string) => /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/.test(value)
-    }
+        validate: (value: string) => /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/.test(value),
+    };
 
     const confirmPasswordValidator = {
         message: "não coincide com a senha",
         uid: "confirmPassword",
-        validate: (value: string) => value === password
-    }
+        validate: (value: string) => value === password,
+    };
 
     const emailInUseValidator = {
         message: "já está em uso por outro cliente",
         uid: "emailInUse",
-        validate: async (value: string) => !((await UserService.existsUser(value)).data?.exists)
-    }
+        validate: async (value: string) => !(await UserService.existsUser(value)).data?.exists,
+    };
 
-    const onSubmit = async (e: { preventDefault: () => void; }) => {
+    const onSubmit = async (e: { preventDefault: () => void }) => {
         e.preventDefault();
 
-        const isValid = requiredValidator.validate(name)
-            && nameValidator.validate(name)
-            && requiredValidator.validate(email)
-            && emailValidator.validate(email)
-            && emailSizeValidator.validate(email)
-            && passwordValidator.validate(password)
-            && confirmPasswordValidator.validate(confirmPassword);
+        const isValid =
+            requiredValidator.validate(name) &&
+            nameValidator.validate(name) &&
+            requiredValidator.validate(email) &&
+            emailValidator.validate(email) &&
+            emailSizeValidator.validate(email) &&
+            passwordValidator.validate(password) &&
+            confirmPasswordValidator.validate(confirmPassword);
 
         if (!isValid) {
             showToast("Preencha o formulário corretamente", "error");
@@ -89,6 +90,6 @@ export function useSignup() {
         passwordValidator,
         confirmPasswordValidator,
         emailInUseValidator,
-        locationState: location.state
+        locationState: location.state,
     };
 }

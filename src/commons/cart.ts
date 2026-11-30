@@ -1,11 +1,11 @@
 import type { ProductQuantity, SimpleProductResponse } from "./product";
 
 export interface CreateCart {
-    items: ProductQuantity[]
+    items: ProductQuantity[];
 }
 
 export interface Cart {
-    cartItems: CartItem[]; 
+    cartItems: CartItem[];
 }
 
 export interface CartItem {
@@ -15,5 +15,5 @@ export interface CartItem {
 }
 
 export interface UpdateCartItem {
-    quantity: number; 
+    quantity: number;
 }

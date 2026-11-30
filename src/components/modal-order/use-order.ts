@@ -15,7 +15,7 @@ export function useOrder(id: number) {
             }
         }
         loadOrderById(id);
-    }, [id])
+    }, [id]);
 
     return order;
 }

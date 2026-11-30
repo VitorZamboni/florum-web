@@ -22,8 +22,12 @@ export function ConfirmPopover({ message, onConfirm, children }: ConfirmPopoverP
                 <div className="confirm-popover-box">
                     <p className="confirm-popover-text">{message}</p>
                     <div className="confirm-popover-actions">
-                        <button className="confirm-popover-btn confirm" onClick={handleConfirm}>Sim</button>
-                        <button className="confirm-popover-btn cancel" onClick={() => setOpen(false)}>Cancelar</button>
+                        <button className="confirm-popover-btn confirm" onClick={handleConfirm}>
+                            Sim
+                        </button>
+                        <button className="confirm-popover-btn cancel" onClick={() => setOpen(false)}>
+                            Cancelar
+                        </button>
                     </div>
                 </div>
             )}

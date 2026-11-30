@@ -11,20 +11,20 @@ export function useCartPage() {
     const products = useCarousel({ promotion: true });
 
     const handleKeepBuying = () => {
-        navigate('/products');
-    }
+        navigate("/products");
+    };
 
     const handleCompletePurchase = () => {
         if (cart.cartItems.length === 0) {
             showToast("Seu carrinho está sem itens", "error");
             return;
         }
-        navigate('/checkout');
-    }
+        navigate("/checkout");
+    };
 
     const handleClearCart = () => {
         clearCart();
-    }
+    };
 
     return { products, handleKeepBuying, handleCompletePurchase, handleClearCart };
 }

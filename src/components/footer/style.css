@@ -1,4 +1,4 @@
-.footer{
+.footer {
     background-color: var(--ash-gray);
     display: flex;
     padding: 5px 15px 2px 10px;
@@ -7,32 +7,32 @@
     margin-top: 24px;
 }
 
-.information{
+.information {
     width: 80%;
     text-align: left;
     display: flex;
     justify-content: space-between;
 }
 
-.information ul{
+.information ul {
     padding-left: 10px;
     list-style-type: none;
 }
 
-.information a{
+.information a {
     text-decoration: none;
     color: var(--iron-gray);
 }
 
-.information a:hover{
-    text-decoration:underline;
+.information a:hover {
+    text-decoration: underline;
 }
 
-.information span{
+.information span {
     font-weight: 700;
 }
 
-.copyright{
+.copyright {
     display: grid;
     justify-content: end;
     align-items: end;
@@ -40,4 +40,4 @@
     height: auto;
     vertical-align: text-bottom;
     padding-bottom: 10px;
-}   
+}

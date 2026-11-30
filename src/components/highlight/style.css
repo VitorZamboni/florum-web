@@ -14,7 +14,7 @@
 .highlight .card .link {
     text-decoration-line: none;
     text-decoration: none;
-    margin: 10% 0 5% ;
+    margin: 10% 0 5%;
 }
 
 .highlight .card img {
@@ -28,7 +28,6 @@
     color: var(--iron-gray);
     font-size: 26px;
 }
-
 
 @media only screen and (max-width: 700px) {
     .highlight {

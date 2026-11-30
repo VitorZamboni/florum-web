@@ -50,7 +50,7 @@ export function CheckoutPage() {
         if (shipping === undefined) return "Calculando...";
         if (shipping === 0) return "Grátis";
         return `R$ ${shipping.toFixed(2)}`;
-    }
+    };
 
     return (
         <div className="checkout">
@@ -77,7 +77,10 @@ export function CheckoutPage() {
                                     {address.district} - {address.city}/{address.state} - CEP {formatCep(address.cep)}
                                 </span>
                             </div>
-                            <ConfirmPopover message="Excluir endereço?" onConfirm={() => handleDeleteAddress(address.id)}>
+                            <ConfirmPopover
+                                message="Excluir endereço?"
+                                onConfirm={() => handleDeleteAddress(address.id)}
+                            >
                                 <button type="button" className="checkout-address-delete" aria-label="Excluir endereço">
                                     <FiTrash2 />
                                 </button>
@@ -116,7 +119,9 @@ export function CheckoutPage() {
                     <h3>Itens</h3>
                     {cart.cartItems.map((item) => (
                         <div key={item.id} className="checkout-line">
-                            <span>{item.quantity}x {item.product.name}</span>
+                            <span>
+                                {item.quantity}x {item.product.name}
+                            </span>
                             <span>R$ {(getFinalPrice(item.product) * item.quantity).toFixed(2)}</span>
                         </div>
                     ))}
@@ -129,8 +134,12 @@ export function CheckoutPage() {
                 <div className="checkout-coupon">
                     {coupon ? (
                         <div className="checkout-line">
-                            <span className="input-coupon">Cupom <strong>{coupon.code}</strong></span>
-                            <button className="checkout-link-button" onClick={handleRemoveCoupon}>Remover</button>
+                            <span className="input-coupon">
+                                Cupom <strong>{coupon.code}</strong>
+                            </span>
+                            <button className="checkout-link-button" onClick={handleRemoveCoupon}>
+                                Remover
+                            </button>
                         </div>
                     ) : (
                         <>
@@ -141,23 +150,40 @@ export function CheckoutPage() {
                                 onChange={(e) => setCouponInput(e.target.value)}
                                 className="input-coupon"
                             />
-                            <button className="button" onClick={handleApplyCoupon}>Aplicar</button>
+                            <button className="button" onClick={handleApplyCoupon}>
+                                Aplicar
+                            </button>
                         </>
                     )}
                 </div>
 
-                <div className="checkout-line"><span>Produtos</span><span>R$ {productTotal.toFixed(2)}</span></div>
-                <div className="checkout-line"><span>Descontos</span><span>- R$ {discount.toFixed(2)}</span></div>
+                <div className="checkout-line">
+                    <span>Produtos</span>
+                    <span>R$ {productTotal.toFixed(2)}</span>
+                </div>
+                <div className="checkout-line">
+                    <span>Descontos</span>
+                    <span>- R$ {discount.toFixed(2)}</span>
+                </div>
                 {coupon && (
-                    <div className="checkout-line"><span>Cupom</span><span>- R$ {couponDiscount.toFixed(2)}</span></div>
+                    <div className="checkout-line">
+                        <span>Cupom</span>
+                        <span>- R$ {couponDiscount.toFixed(2)}</span>
+                    </div>
                 )}
-                <div className="checkout-line"><span>Frete</span><span>{shippingLabel()}</span></div>
+                <div className="checkout-line">
+                    <span>Frete</span>
+                    <span>{shippingLabel()}</span>
+                </div>
                 {!hasFreeShipping(total) && (
                     <p className="checkout-hint">
                         Faltam R$ {(FREE_SHIPPING_THRESHOLD - total + 0.01).toFixed(2)} para ganhar frete grátis
                     </p>
                 )}
-                <div className="checkout-line checkout-total"><span>Total</span><span>R$ {orderTotal.toFixed(2)}</span></div>
+                <div className="checkout-line checkout-total">
+                    <span>Total</span>
+                    <span>R$ {orderTotal.toFixed(2)}</span>
+                </div>
 
                 <button className="button checkout-confirm" disabled={!canConfirm} onClick={handleConfirmOrder}>
                     {submitting ? "Finalizando..." : "Confirmar pedido"}

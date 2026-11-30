@@ -4,7 +4,7 @@ export interface ProductFilter {
     text: string;
     promotion: boolean;
     categoryIds: number[];
-    sort: 'RECENTS' | 'PRICE_ASC' | 'PRICE_DESC';
+    sort: "RECENTS" | "PRICE_ASC" | "PRICE_DESC";
 }
 
 export interface ProductPageResponse {
@@ -30,7 +30,7 @@ export interface ProductDetailResponse {
     discount: number;
     stock: number;
     views: number;
-    images: ImageResponse [];
+    images: ImageResponse[];
     evaluation: number;
     createdOn: string;
     categories: CategoryResponse[];

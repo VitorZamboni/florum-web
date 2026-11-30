@@ -19,13 +19,9 @@ export interface CartContextType {
 export const CartContext = createContext({} as CartContextType);
 
 interface CartProviderProps {
-  children: ReactNode;
+    children: ReactNode;
 }
 export function CartProvider({ children }: CartProviderProps) {
-    const cart = useCart(); 
-    return (
-        <CartContext.Provider value={cart}>
-            {children}
-        </CartContext.Provider>
-    );
+    const cart = useCart();
+    return <CartContext.Provider value={cart}>{children}</CartContext.Provider>;
 }

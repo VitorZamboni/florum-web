@@ -6,7 +6,7 @@ import type { Cart, CartItem } from "@/commons/cart";
 import type { SimpleProductResponse } from "@/commons/product";
 import { getFinalPrice } from "@/utils/price";
 
-const CART_STORAGE_KEY = 'cart';
+const CART_STORAGE_KEY = "cart";
 const emptyCart = (): Cart => ({ cartItems: [] });
 
 export function useCart() {
@@ -20,38 +20,38 @@ export function useCart() {
     const total = productTotal - discount;
 
     const getCartFromStorage = (): Cart => {
-        const stored = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || 'null');
+        const stored = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "null");
         return stored?.cartItems ? stored : emptyCart();
-    }
+    };
 
     const setCartToStorage = (cart: Cart) => {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-    }
+    };
 
     const getCartFromServer = async (): Promise<Cart> => {
         const response = await CartService.get();
         return response.data?.cartItems ? response.data : emptyCart(); // body vazio = sem carrinho
-    }
+    };
 
     const getProductsCart = async (): Promise<Cart> => {
         return user ? getCartFromServer() : getCartFromStorage();
-    }
+    };
 
     const loadProductsCart = async () => {
         setCart(await getProductsCart());
-    }
+    };
 
     const mergeStorageCart = async () => {
         const storedCart = getCartFromStorage();
         if (storedCart.cartItems.length === 0) return;
 
         localStorage.removeItem(CART_STORAGE_KEY);
-        const items = storedCart.cartItems.map(i => ({ productId: i.product.id, quantity: i.quantity }));
+        const items = storedCart.cartItems.map((i) => ({ productId: i.product.id, quantity: i.quantity }));
         const response = await CartService.createCart({ items });
         if (!response.success) {
             setCartToStorage(storedCart);
         }
-    }
+    };
 
     useEffect(() => {
         const syncCart = async () => {
@@ -59,7 +59,7 @@ export function useCart() {
             await loadProductsCart();
         };
         syncCart();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- recarrega só quando o usuário muda (login/logout)
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- recarrega só quando o usuário muda (login/logout)
     }, [user]);
 
     const addProductCart = async (product: SimpleProductResponse) => {
@@ -71,7 +71,7 @@ export function useCart() {
             }
         } else {
             const cart = getCartFromStorage();
-            const existingItem = cart.cartItems.find(i => i.product.id === product.id);
+            const existingItem = cart.cartItems.find((i) => i.product.id === product.id);
             if (existingItem) {
                 existingItem.quantity += 1;
             } else {
@@ -81,7 +81,7 @@ export function useCart() {
         }
         showToast("Produto adicionado ao carrinho!", "success");
         await loadProductsCart();
-    }
+    };
 
     const handleUpdateQuantity = async (item: CartItem, quantity: number) => {
         if (user) {
@@ -92,14 +92,14 @@ export function useCart() {
             }
         } else {
             const cart = getCartFromStorage();
-            const storedItem = cart.cartItems.find(i => i.product.id === item.product.id);
+            const storedItem = cart.cartItems.find((i) => i.product.id === item.product.id);
             if (storedItem) {
                 storedItem.quantity = quantity;
                 setCartToStorage(cart);
             }
         }
         await loadProductsCart();
-    }
+    };
 
     const handleDeleteProduct = async (item: CartItem) => {
         if (user) {
@@ -110,25 +110,23 @@ export function useCart() {
             }
         } else {
             const cart = getCartFromStorage();
-            cart.cartItems = cart.cartItems.filter(i => i.product.id !== item.product.id);
+            cart.cartItems = cart.cartItems.filter((i) => i.product.id !== item.product.id);
             setCartToStorage(cart);
         }
         await loadProductsCart();
-    }
+    };
 
     const clearCart = async () => {
         if (user) {
-            const responses = await Promise.all(
-                cart.cartItems.map(item => CartService.deleteItem(item.id))
-            );
-            if (responses.some(r => !r.success)) {
+            const responses = await Promise.all(cart.cartItems.map((item) => CartService.deleteItem(item.id)));
+            if (responses.some((r) => !r.success)) {
                 showToast("Não foi possível esvaziar o carrinho", "error");
             }
         } else {
             localStorage.removeItem(CART_STORAGE_KEY);
         }
         await loadProductsCart();
-    }
+    };
 
     return {
         cart,
