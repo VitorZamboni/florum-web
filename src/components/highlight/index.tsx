@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import "./style.css"
-import '../layout/style.css'
+import '@/components/layout/style.css'
 
 export function Highlight() {
     return (

@@ -90,8 +90,6 @@ export function useCheckout() {
     }
 
     const handleDeleteAddress = async (id: number) => {
-        if (!window.confirm("Deseja excluir este endereço?")) return;
-
         const response = await AddressService.deleteAddress(id);
         if (!response.success) {
             showToast("Não foi possível excluir o endereço", "error");

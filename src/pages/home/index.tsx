@@ -2,7 +2,7 @@ import { Carousel } from "@/components/carousel";
 import { Highlight } from "@/components/highlight";
 import { useCarousel } from "@/components/carousel/use-carousel";
 import './style.css'
-import '../../components/layout/style.css'
+import '@/components/layout/style.css'
 import bannerOferta from '@/assets/bannerOferta.png'
 
 export const HomePage = () => {

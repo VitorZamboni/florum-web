@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiTrash2 } from "react-icons/fi";
 import { CartContext } from "@/contexts/CartContext";
 import { AddressForm } from "@/components/address-form";
+import { ConfirmPopover } from "@/components/confirm-popover";
 import { FREE_SHIPPING_THRESHOLD, getFinalPrice, hasFreeShipping } from "@/utils/price";
 import { PAYMENT_OPTIONS, useCheckout } from "./use-checkout";
 import "./style.css";
@@ -76,17 +77,11 @@ export function CheckoutPage() {
                                     {address.district} - {address.city}/{address.state} - CEP {formatCep(address.cep)}
                                 </span>
                             </div>
-                            <button
-                                type="button"
-                                className="checkout-address-delete"
-                                aria-label="Excluir endereço"
-                                onClick={(e) => {
-                                    e.preventDefault(); // não seleciona o endereço ao clicar na lixeira
-                                    handleDeleteAddress(address.id);
-                                }}
-                            >
-                                <FiTrash2 />
-                            </button>
+                            <ConfirmPopover message="Excluir endereço?" onConfirm={() => handleDeleteAddress(address.id)}>
+                                <button type="button" className="checkout-address-delete" aria-label="Excluir endereço">
+                                    <FiTrash2 />
+                                </button>
+                            </ConfirmPopover>
                         </label>
                     ))}
 

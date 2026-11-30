@@ -23,9 +23,7 @@ export function useCartPage() {
     }
 
     const handleClearCart = () => {
-        if (window.confirm("Deseja remover todos os produtos do carrinho?")) {
-            clearCart();
-        }
+        clearCart();
     }
 
     return { products, handleKeepBuying, handleCompletePurchase, handleClearCart };

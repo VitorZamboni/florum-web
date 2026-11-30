@@ -1,5 +1,6 @@
 import { Carousel } from "@/components/carousel";
 import { ProductCart } from "@/components/product-cart";
+import { ConfirmPopover } from "@/components/confirm-popover";
 import { CartContext } from "@/contexts/CartContext";
 import { useContext } from "react";
 import './style.css'
@@ -55,7 +56,9 @@ export function CartPage() {
                         <button className='button finish' onClick={() => handleCompletePurchase()}>Finalizar Compra</button>
                         <button className='button continue' onClick={() => handleKeepBuying()}>Continuar Comprando</button>
                         {cart.cartItems.length > 0 && (
-                            <button className='button continue' onClick={handleClearCart}>Esvaziar carrinho</button>
+                            <ConfirmPopover message="Esvaziar o carrinho?" onConfirm={handleClearCart}>
+                                <button className='button continue'>Esvaziar carrinho</button>
+                            </ConfirmPopover>
                         )}
                     </div>
                 </div>
